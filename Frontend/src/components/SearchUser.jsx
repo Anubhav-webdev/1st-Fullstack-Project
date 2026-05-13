@@ -14,7 +14,7 @@ export default function SearchUser() {
 
           if (name === "admin" && password === "123789") {
                try {
-                    const res = await axios.get("https://YOUR-RENDER-URL.onrender.com/api/users/all", {
+                    const res = await axios.get("https://onest-fullstack-project.onrender.com/api/users/all", {
                          headers: { "x-admin-key": "123789" },
                     });
                     setUsersList(res.data.users);
@@ -28,7 +28,7 @@ export default function SearchUser() {
           }
 
           try {
-               const res = await axios.post("https://YOUR-RENDER-URL.onrender.com/api/users/search", {
+               const res = await axios.post("https://onest-fullstack-project.onrender.com/api/users/search", {
                     name,
                     password,
                });
@@ -97,7 +97,7 @@ export default function SearchUser() {
                     >
                          {user.image && (
                               <img
-                                   src={`https://YOUR-RENDER-URL.onrender.com${user.image}`}
+                                   src={`https://onest-fullstack-project.onrender.com${user.image}`}
                                    alt={user.name}
                                    className="w-32 h-32 rounded-full object-cover mx-auto mb-3"
                               />
@@ -141,7 +141,7 @@ export default function SearchUser() {
                                    >
                                         {user.image && (
                                              <img
-                                                  src={`https://YOUR-RENDER-URL.onrender.com${user.image}`}
+                                                  src={`https://onest-fullstack-project.onrender.com${user.image}`}
                                                   alt={user.name}
                                                   className="w-20 h-20 rounded-full object-cover mx-auto mb-2"
                                              />

@@ -22,7 +22,7 @@ export default function Form() {
 
           try {
               const res = await axios.post(
-     "https://YOUR-RENDER-URL.onrender.com/api/users",
+     "https://onest-fullstack-project.onrender.com/api/users",
      formData,
      {
           headers: { "Content-Type": "multipart/form-data" },
