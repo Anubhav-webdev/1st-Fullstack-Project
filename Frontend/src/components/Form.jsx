@@ -5,27 +5,18 @@ export default function Form() {
      const [name, setName] = useState("");
      const [email, setEmail] = useState("");
      const [password, setPassword] = useState("");
-     const [link, setLink] = useState("");
-     const [image, setImage] = useState(null);
      const [message, setMessage] = useState("");
      const [darkMode, setDarkMode] = useState(true);
 
      const handleSubmit = async (e) => {
           e.preventDefault();
 
-          const formData = new FormData();
-          formData.append("name", name);
-          formData.append("email", email);
-          formData.append("password", password);
-          formData.append("link", link);
-          formData.append("image", image);
-
           try {
               const res = await axios.post(
      "https://onest-fullstack-project.onrender.com/api/users",
-     formData,
+     { name, email, password },
      {
-          headers: { "Content-Type": "multipart/form-data" },
+          headers: { "Content-Type": "application/json" },
      }
 );
                setMessage(res.data.message || "User added successfully!");
@@ -74,17 +65,6 @@ export default function Form() {
                          onChange={(e) => setPassword(e.target.value)}
                          className="w-full p-3 mb-3 border border-gray-400 rounded bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                          required
-                    />
-                    <input
-                         type="text"
-                         placeholder="Link (optional)"
-                         onChange={(e) => setLink(e.target.value)}
-                         className="w-full p-3 mb-3 border border-gray-400 rounded bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    />
-                    <input
-                         type="file"
-                         onChange={(e) => setImage(e.target.files[0])}
-                         className="w-full p-3 mb-4 border border-gray-400 rounded bg-transparent focus:outline-none"
                     />
 
                     <button

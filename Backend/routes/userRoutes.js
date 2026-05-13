@@ -24,17 +24,16 @@ const upload = multer({ storage });
 
 
 // ✅ POST — Save user
-router.post("/", upload.single("image"), async (req, res) => {
+router.post("/", async (req, res) => {
      try {
-          const { name, email, password, link } = req.body;
-          const image = req.file ? `uploads/${req.file.filename}` : null;
+          const { name, email, password } = req.body;
 
 
           if (!name || !email || !password) {
                return res.status(400).json({ error: "Name, Email, and Password are required" });
           }
 
-          const user = new User({ name, email, password, link, image });
+          const user = new User({ name, email, password });
           await user.save();
 
           res.json({ message: "✅ User saved successfully!" });
