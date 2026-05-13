@@ -21,9 +21,13 @@ export default function Form() {
           formData.append("image", image);
 
           try {
-               const res = await axios.post("http://localhost:5000/api/users", formData, {
-                    headers: { "Content-Type": "multipart/form-data" },
-               });
+              const res = await axios.post(
+     "https://YOUR-RENDER-URL.onrender.com/api/users",
+     formData,
+     {
+          headers: { "Content-Type": "multipart/form-data" },
+     }
+);
                setMessage(res.data.message || "User added successfully!");
           } catch (err) {
                console.error("AXIOS ERROR:", err);

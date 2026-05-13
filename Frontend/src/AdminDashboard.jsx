@@ -5,7 +5,7 @@ export default function AdminDashboard() {
      const [darkMode, setDarkMode] = useState(true); // toggle night mode
 
      useEffect(() => {
-          fetch("http://localhost:5000/api/users/all", {
+          fetch("https://YOUR-RENDER-URL.onrender.com/api/users/all", {
                headers: {
                     "x-admin-key": "123789", // simple admin key
                },
@@ -42,12 +42,12 @@ export default function AdminDashboard() {
                                    ${darkMode ? "bg-gray-800 hover:bg-gray-700" : "bg-white hover:bg-gray-200"}`}
                               >
                                    <img
-                                        src={`http://localhost:5000${encodeURI(user.image)}`}
+                                        src={`https://YOUR-RENDER-URL.onrender.com${encodeURI(user.image)}`}
                                         alt={user.name}
                                         className="w-20 h-20 rounded-full object-cover mx-auto mb-2"
                                    />
                                    <img
-                                        src={`http://localhost:5000/${user.image}`}
+                                        src={`https://YOUR-RENDER-URL.onrender.com/${user.image}`}
 
                                         alt={user.name}
                                         className="w-full h-40 object-cover"

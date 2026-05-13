@@ -6,17 +6,19 @@ import userRoutes from "./routes/userRoutes.js";
 import path from "path";
 
 dotenv.config();
+
 const app = express();
 const __dirname = path.resolve();
 
 app.use(cors({
-     origin: "http://localhost:5173",
-     methods: ["GET", "POST"],
+     origin: "*",
+     methods: ["GET", "POST", "PUT", "DELETE"],
 }));
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// ✅ Static folder for images
+// Static folder
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 app.use("/api/users", userRoutes);
@@ -25,6 +27,8 @@ mongoose.connect(process.env.MONGODB_URI)
      .then(() => console.log("✅ MongoDB connected"))
      .catch(err => console.error("❌ MongoDB connection error:", err));
 
-app.listen(process.env.PORT, () => {
-     console.log(`Server running on port ${process.env.PORT}`);
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+     console.log(`Server running on port ${PORT}`);
 });
